@@ -15,9 +15,9 @@ jobs:
       retries: ${{ fromJSON(vars.RETRIES) }}
     secrets: 
       API_KEY: ${{ secrets.API_KEY }}
-    report: 
-      needs: check
-      if: always() 
-      runs-on: ubuntu-latest
-      steps: 
-        - run: echo "Verdict ${{ needs.check.output.verdict }}" >> "GITHUB_STEP_SUMMARY"
+  report:
+    needs: check
+    if: always() 
+    runs-on: ubuntu-latest
+    steps: 
+      - run: echo "Verdict ${{ needs.check.output.verdict }}" >> "GITHUB_STEP_SUMMARY"
